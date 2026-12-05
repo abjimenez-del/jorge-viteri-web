@@ -1,0 +1,31 @@
+PROYECTO: PORTAFOLIO DE JORGE VITERI (misma arquitectura que VIXA)
+==================================================================
+index.html   Estructura y textos
+style.css    Todos los estilos (secciones marcadas con /* ===== nombre ===== */)
+script.js    Interacción + conexión con la API
+favicon.svg, img/  Iconos y fotos de las obras
+fonts/       Brittany.woff2, BryndanWrite.woff2, Garet-Book.woff2, Garet-Heavy.woff2  (PENDIENTES: licencia)
+
+QUÉ INCLUYE
+- Modo día (#EEEEEC) / noche (#432426) con botón y preferencia guardada
+- Intro animada (se ve una vez por sesión; "Saltar intro" y Esc; "Ver intro" en el pie)
+- Aparición al hacer scroll y movimiento sutil de la obra de portada
+- Obras filtrables (Dibujo / Pintura / Instalaciones) con visor ampliado y flechas
+- Formulario de contacto y "Mi cuenta" (iniciar sesión / crear cuenta)
+
+CONFIGURAR (arriba de script.js, objeto CONFIG)
+1) Cuentas y contacto con tu backend Django (el mismo contrato de VIXA):
+     POST /api/register/  {username,email,password}
+     POST /api/login/     {username,password} -> {token}
+     GET  /api/me/        (Authorization: Token <token>) -> {username,email}
+     POST /api/logout/    (Authorization: Token <token>)
+   POST /api/contact/   {name,email,message}
+   Si lo sirve Django en el puerto 8000 usa '/api'; si no, pon la URL en CONFIG.apiBase.
+2) Contacto SIN servidor (opcional): pon CONFIG.contactEndpoint (Formspree o Web3Forms)
+   y, para Web3Forms, CONFIG.contactAccessKey. Si está lleno, se usa en lugar de /api/contact/.
+Sin backend, el sitio funciona igual, pero "Mi cuenta" mostrará "No se pudo conectar con el servidor".
+
+AGREGAR UNA OBRA: copiar la foto a img/ y añadir una línea en la lista OBRAS de script.js.
+
+BACKEND: carpeta hermana jorge_viteri_api (ver su README.md). En desarrollo: python manage.py runserver y abrir http://127.0.0.1:8000/
+FOTOS: img/jorge.jpg (retrato de la biografía) y la sección Retratos (jorge-con-su-retrato, jorge-lapiz, jorge-muro).
