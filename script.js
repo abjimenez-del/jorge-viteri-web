@@ -83,56 +83,66 @@ const OBRAS = [
     }, { passive: true });
   }
 
-  /* ---------- Galería con filtros ---------- */
-  var tabs = $('#tabs'), grid = $('#grid'), vacio = $('#vacio'), filtro = 'todas';
-  tabs.innerHTML = CATS.map(function (c) {
-    var n = c[0] === 'todas' ? OBRAS.length : OBRAS.filter(function (o) { return o.categoria === c[0]; }).length;
-    return '<button class="tab" role="tab" type="button" data-k="' + c[0] + '" aria-selected="' + (c[0] === filtro) + '">' + c[1] + '<small>' + n + '</small></button>';
-  }).join('');
-  grid.innerHTML = OBRAS.map(function (o, i) {
+  /* ---------- Obras: galería con filtros, destacadas y visor (solo en las páginas que las tienen) ---------- */
+  var tabs = $('#tabs'), grid = $('#grid'), vacio = $('#vacio'), feat = $('#featured'), filtro = 'todas';
+  function tarjeta(o, i) {
     return '<button class="card" type="button" data-i="' + i + '" data-c="' + o.categoria + '"><div class="im"><img src="' + o.img + '" alt="' + esc(o.alt) + '" loading="' + (i < 3 ? 'eager' : 'lazy') + '" width="' + o.w + '" height="' + o.h + '"></div><strong>' + esc(o.titulo) + '</strong><span>' + esc(o.tecnica) + ' · ' + o.anio + '</span><em class="cat" style="font-style:normal">' + NOMBRE[o.categoria] + '</em></button>';
-  }).join('');
-  function aplica() {
-    var n = 0;
-    grid.querySelectorAll('.card').forEach(function (c) { var ok = filtro === 'todas' || c.dataset.c === filtro; c.hidden = !ok; if (ok) n++; });
-    vacio.hidden = n > 0;
-    tabs.querySelectorAll('.tab').forEach(function (t) { t.setAttribute('aria-selected', t.dataset.k === filtro); });
   }
-  tabs.addEventListener('click', function (e) { var t = e.target.closest('.tab'); if (!t) return; filtro = t.dataset.k; aplica(); });
-  tabs.addEventListener('keydown', function (e) {
-    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-    var t = Array.prototype.slice.call(tabs.children), i = t.indexOf(document.activeElement);
-    if (i < 0) return;
-    var j = (i + (e.key === 'ArrowRight' ? 1 : -1) + t.length) % t.length;
-    t[j].focus(); t[j].click(); e.preventDefault();
-  });
-  aplica();
+  if (feat) feat.innerHTML = OBRAS.slice(0, 3).map(function (o) { return tarjeta(o, OBRAS.indexOf(o)); }).join('');
+  if (tabs && grid) {
+    tabs.innerHTML = CATS.map(function (c) {
+      var n = c[0] === 'todas' ? OBRAS.length : OBRAS.filter(function (o) { return o.categoria === c[0]; }).length;
+      return '<button class="tab" role="tab" type="button" data-k="' + c[0] + '" aria-selected="' + (c[0] === filtro) + '">' + c[1] + '<small>' + n + '</small></button>';
+    }).join('');
+    grid.innerHTML = OBRAS.map(tarjeta).join('');
+    var aplica = function () {
+      var n = 0;
+      grid.querySelectorAll('.card').forEach(function (c) { var ok = filtro === 'todas' || c.dataset.c === filtro; c.hidden = !ok; if (ok) n++; });
+      vacio.hidden = n > 0;
+      tabs.querySelectorAll('.tab').forEach(function (t) { t.setAttribute('aria-selected', t.dataset.k === filtro); });
+    };
+    tabs.addEventListener('click', function (e) { var t = e.target.closest('.tab'); if (!t) return; filtro = t.dataset.k; aplica(); });
+    tabs.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var t = Array.prototype.slice.call(tabs.children), i = t.indexOf(document.activeElement);
+      if (i < 0) return;
+      var j = (i + (e.key === 'ArrowRight' ? 1 : -1) + t.length) % t.length;
+      t[j].focus(); t[j].click(); e.preventDefault();
+    });
+    aplica();
+  }
 
-  /* ---------- Visor ampliado ---------- */
   var dlg = $('#view'), im = $('#vimg'), cur = 0;
-  function visibles() { return OBRAS.map(function (o, i) { return i; }).filter(function (i) { return filtro === 'todas' || OBRAS[i].categoria === filtro; }); }
-  function muestra(i) {
-    cur = i; var o = OBRAS[i];
-    im.src = o.img; im.alt = o.alt;
-    $('#vcat').textContent = o.tipo || NOMBRE[o.categoria];
-    $('#vtit').textContent = o.titulo; $('#vtec').textContent = o.tecnica;
-    $('#vmed').textContent = o.medidas; $('#vani').textContent = 'Año ' + o.anio;
+  if (dlg) {
+    var todas = function () { return OBRAS.map(function (o, i) { return i; }); };
+    var visibles = function () { return todas().filter(function (i) { return filtro === 'todas' || OBRAS[i].categoria === filtro; }); };
+    var muestra = function (i) {
+      cur = i; var o = OBRAS[i];
+      im.src = o.img; im.alt = o.alt;
+      $('#vcat').textContent = o.tipo || NOMBRE[o.categoria];
+      $('#vtit').textContent = o.titulo; $('#vtec').textContent = o.tecnica;
+      $('#vmed').textContent = o.medidas; $('#vani').textContent = 'Año ' + o.anio;
+    };
+    var abre = function (i) { muestra(i); dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', ''); };
+    var mueve = function (d) {
+      var v = visibles(); if (v.indexOf(cur) < 0) v = todas();
+      muestra(v[(v.indexOf(cur) + d + v.length) % v.length]);
+    };
+    [grid, feat].forEach(function (g) {
+      if (g) g.addEventListener('click', function (e) { var c = e.target.closest('.card'); if (c) abre(+c.dataset.i); });
+    });
+    document.querySelectorAll('[data-obra]').forEach(function (b) {
+      b.addEventListener('click', function () { var id = b.dataset.obra; abre(OBRAS.findIndex(function (o) { return o.id === id; })); });
+    });
+    $('#close').addEventListener('click', function () { dlg.close(); });
+    $('#dprev').addEventListener('click', function () { mueve(-1); });
+    $('#dnext').addEventListener('click', function () { mueve(1); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { mueve(1); e.preventDefault(); }
+      if (e.key === 'ArrowLeft') { mueve(-1); e.preventDefault(); }
+    });
   }
-  function abre(i) { muestra(i); dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', ''); }
-  function mueve(d) {
-    var v = visibles(); if (v.indexOf(cur) < 0) v = OBRAS.map(function (o, i) { return i; });
-    muestra(v[(v.indexOf(cur) + d + v.length) % v.length]);
-  }
-  grid.addEventListener('click', function (e) { var c = e.target.closest('.card'); if (c) abre(+c.dataset.i); });
-  $('[data-obra]').addEventListener('click', function (e) { var id = e.currentTarget.dataset.obra; abre(OBRAS.findIndex(function (o) { return o.id === id; })); });
-  $('#close').addEventListener('click', function () { dlg.close(); });
-  $('#dprev').addEventListener('click', function () { mueve(-1); });
-  $('#dnext').addEventListener('click', function () { mueve(1); });
-  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
-  dlg.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowRight') { mueve(1); e.preventDefault(); }
-    if (e.key === 'ArrowLeft') { mueve(-1); e.preventDefault(); }
-  });
 
   /* ---------- Las secciones aparecen al hacer scroll ---------- */
   var sel = '.band h2,.band .kicker,.band .rule,.band .lead,.stmt p,.card,.tabs-f,.bio img,.bio p,.fgrid figure,details,.msg .form,.foot .ct';
@@ -276,8 +286,10 @@ function cerrarSesion() {
       guest.hidden = true;
       user.hidden = false;
       // Rellena el formulario de contacto con los datos del usuario
-      if (!contactForm.elements['name'].value) contactForm.elements['name'].value = perfil.username;
-      if (!contactForm.email.value && perfil.email) contactForm.email.value = perfil.email;
+      if (contactForm) {
+        if (!contactForm.elements['name'].value) contactForm.elements['name'].value = perfil.username;
+        if (!contactForm.email.value && perfil.email) contactForm.email.value = perfil.email;
+      }
     } else {
       acctLabel.textContent = 'Mi cuenta';
       acctBtn.setAttribute('aria-label', 'Mi cuenta');
@@ -351,7 +363,7 @@ function cerrarSesion() {
     pestana('login');
   });
 
-  contactForm.addEventListener('submit', async function (e) {
+  if (contactForm) contactForm.addEventListener('submit', async function (e) {
     e.preventDefault();
     const n = contactForm.elements['name'].value.trim(), m = contactForm.email.value.trim(), t = contactForm.message.value.trim();
     if (!n || !m || !t) return estado(contactForm, 'Completa tu nombre, correo y mensaje', 'err');

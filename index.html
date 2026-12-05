@@ -33,14 +33,8 @@ try{if(!sessionStorage.getItem('jvIntro')&&!matchMedia('(prefers-reduced-motion:
 </div>
 
 <nav class="nav" aria-label="Principal"><div class="wrap">
- <a class="brand" href="#inicio" aria-label="Jorge Viteri, inicio">Jorge Viteri</a>
- <ul>
-  <li class="hide"><a href="#statement">Statement</a></li>
-  <li><a href="#obras">Obras</a></li>
-  <li class="hide2"><a href="#biografia">Biografía</a></li>
-  <li class="hide"><a href="#trayectoria">Trayectoria</a></li>
-  <li class="hide3"><a href="#contacto">Contacto</a></li>
- </ul>
+ <a class="brand" href="index.html" aria-label="Jorge Viteri, inicio">Jorge Viteri</a>
+ <ul><li><a href="sobre-mi.html">Sobre mí</a></li><li><a href="galeria.html">Galería</a></li><li><a href="proyectos.html">Proyectos</a></li><li><a href="talleres.html">Talleres</a></li><li><a href="noticias.html">Noticias</a></li><li><a href="contacto.html">Contacto</a></li></ul>
  <button class="acct" id="acctBtn" type="button" aria-haspopup="dialog" aria-label="Mi cuenta">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span id="acctLabel">Mi cuenta</span>
  </button>
@@ -71,72 +65,11 @@ try{if(!sessionStorage.getItem('jvIntro')&&!matchMedia('(prefers-reduced-motion:
  <p>Mediante la figuración y la recreación de escenarios, busca dar voz y relevancia a la memoria colectiva e individual, conectando la anécdota íntima con realidades sociales más amplias. Esta propuesta se expande desde el plano pictórico hacia el espacio instalativo, incorporando materiales vernáculos y soportes rescatados del entorno —como madera, zinc, caña, cacao o maíz— junto con nociones de cartografía afectiva y archivo. Con ello, establece un diálogo crítico y sensible entre la obra, el espectador y el territorio, orientado a cuestionar el olvido histórico, fortalecer el sentido de pertenencia y dignificar los oficios y saberes de su región.</p>
 </div></section>
 
-<section class="band obras" id="obras" aria-labelledby="t-ob"><div class="wrap">
+<section class="band obras" id="destacadas" aria-labelledby="t-de"><div class="wrap">
  <p class="kicker">Obra</p>
- <h2 id="t-ob">Dibujo, pintura <b>e instalaciones</b></h2><hr class="rule">
- <div class="tabs-f" role="tablist" aria-label="Filtrar obras por categoría" id="tabs"></div>
- <div class="grid" id="grid" role="tabpanel" aria-live="polite"></div>
- <div class="vacio" id="vacio" hidden><b>Próximamente</b>Estamos preparando esta serie. Vuelve pronto.</div>
-</div></section>
-
-<section class="band bio" id="biografia" aria-labelledby="t-bio"><div class="wrap">
- <img src="img/jorge.jpg" alt="Retrato de Jorge Viteri sosteniendo un pincel frente a una cortina oscura" loading="lazy" width="1000" height="1500">
- <div>
-  <p class="kicker">Sobre mí</p>
-  <h2 id="t-bio">Biografía</h2><hr class="rule">
-  <p class="nombre">Jorge Washington Viteri Paredes (2003, Ventanas, Los Ríos).</p>
-  <p>Mi vínculo con el arte nació dibujando lo que escuchaba en la chuchumequería de mi barrio o en los relatos de mi abuelo en Ventanas. Mientras estudio Artes Visuales en la Universidad de las Artes en Guayaquil, descubrí que esa oralidad y memoria montuvia eran mi verdadera materia prima.</p>
-  <p>Con óleo, acrílico, empastes gruesos y contrastes de realismo mágico, doy textura y voz a un territorio con relieve y cicatrices; hago que la materialidad también forme parte de mis experimentaciones tales como: maderas viejas, láminas de zinc y demás elementos carguen el peso del tiempo. Pinto personajes, costumbres y mitologías litorales alteradas para crear un lenguaje vernáculo e identitario, resistencia afectiva y resonancia universal en espacios museológicos. A la vez, la gestión cultural y los talleres que he impartido en mi ciudad, devuelven el arte a la calle y a las nuevas generaciones.</p>
- </div>
-</div></section>
-
-<section class="band fotos" id="retratos" aria-labelledby="t-fo"><div class="wrap">
- <p class="kicker">Retratos</p>
- <h2 id="t-fo">Detrás <b>de la obra</b></h2><hr class="rule">
- <div class="fgrid">
-  <figure><img src="img/jorge-con-su-retrato.jpg" alt="Jorge Viteri junto a su autorretrato al óleo, donde aparece con una cámara" loading="lazy" width="828" height="1015"><figcaption>Junto a su autorretrato</figcaption></figure>
-  <figure><img src="img/jorge-lapiz.jpg" alt="Jorge Viteri sostiene un lápiz de grafito frente a una pared clara" loading="lazy" width="1000" height="1500"><figcaption>El dibujo como punto de partida</figcaption></figure>
-  <figure><img src="img/jorge-muro.jpg" alt="Jorge Viteri de pie frente a un muro cubierto de afiches y grafitis" loading="lazy" width="1200" height="1500"><figcaption>La ciudad y sus muros</figcaption></figure>
- </div>
-</div></section>
-
-<section class="band tray" id="trayectoria" aria-labelledby="t-tr"><div class="wrap">
- <p class="kicker">Currículum</p>
- <h2 id="t-tr">Trayectoria</h2><hr class="rule">
- <p class="lead" style="margin:0 0 28px">Artista visual en formación en la Universidad de las Artes, Guayaquil.</p>
- <details open><summary>Formación académica</summary><ul>
-  <li><time>2021 – hoy</time><span>Licenciatura en Artes Visuales. Universidad de las Artes, Guayaquil, Ecuador.</span></li></ul></details>
- <details><summary>Premios y reconocimientos</summary><ul>
-  <li><time>2026</time><span>Mención de Honor – Pinceladas. Fundación Nuna Humanista, Museo L. Edmundo Martínez Mera, Ambato.</span></li>
-  <li><time>2026</time><span>Condecoración al Mérito Artístico. Alcaldía de Ventanas, Sesión Solemne, Ventanas.</span></li></ul></details>
- <details><summary>Exposiciones colectivas</summary><ul>
-  <li><time>2026</time><span>I Bienal de Guayaquil. Casona Universitaria UG, Guayaquil.</span></li>
-  <li><time>2026</time><span>De aquí para allá. Taller de pintura, Ed. Tábara, Guayaquil.</span></li>
-  <li><time>2026</time><span>La Realidad Bajo sus Propios Términos. Garaje Uartes, Ed. Tábara, Guayaquil.</span></li>
-  <li><time>2026</time><span>Lote 305. Garaje Uartes, Ed. Tábara, Guayaquil.</span></li></ul></details>
- <details><summary>Experiencia pedagógica</summary><ul>
-  <li><time>2025 – 2026</time><span>Asistente de cátedra en Introducción al dibujo y Pintura. Uartes, Guayaquil.</span></li>
-  <li><time>Mar – Abr 2026</time><span>Instructor y diseñador de contenidos. Curso de pintura y expresión plástica para niños y adolescentes. Ventanas, Los Ríos.</span></li>
-  <li><time>Nov – Dic 2024</time><span>Instructor y diseñador de contenidos. Taller vacacional de dibujo en carboncillo para niños. Ventanas, Los Ríos.</span></li>
-  <li><time>Abr – May 2024</time><span>Instructor y diseñador de contenidos. Curso de dibujo en grafito para adolescentes. Ventanas, Los Ríos.</span></li>
-  <li><time>Abr – May 2023</time><span>Instructor y diseñador de contenidos. Curso de dibujo en grafito para niños y adolescentes. Ventanas, Los Ríos.</span></li></ul></details>
- <details><summary>Gestión cultural</summary><ul>
-  <li><time>Julio 2025</time><span>Proponente y gestor cultural. Proyecto multidisciplinario e inclusivo «Abriendo Ventanas al arte», enfocado en la descentralización de la práctica artística contemporánea y la vinculación con la cultura montuvia. Ventanas, Los Ríos.</span></li></ul></details>
-</div></section>
-
-<section class="band msg" id="mensaje" aria-labelledby="t-msg"><div class="wrap msg-in">
- <div>
-  <p class="kicker">Contacto</p>
-  <h2 id="t-msg">Cuéntame <b>qué tienes en mente</b></h2><hr class="rule">
-  <p class="lead">Para exposiciones, colaboraciones, talleres o adquisición de obra, déjame tu mensaje y te respondo lo antes posible. Si prefieres, escríbeme por WhatsApp.</p>
- </div>
- <form id="contactForm" class="form" novalidate>
-  <label>Nombre<input name="name" type="text" autocomplete="name" required maxlength="150"></label>
-  <label>Correo<input name="email" type="email" autocomplete="email" required></label>
-  <label>Mensaje<textarea name="message" rows="5" required></textarea></label>
-  <button class="btn solid" type="submit">Enviar mensaje</button>
-  <p class="status" role="status" aria-live="polite"></p>
- </form>
+ <h2 id="t-de">Obras <b>destacadas</b></h2><hr class="rule">
+ <div class="grid" id="featured"></div>
+ <p style="margin-top:28px"><a class="btn solid" href="galeria.html">Ver toda la galería</a></p>
 </div></section>
 
 <footer class="band foot" id="contacto">
